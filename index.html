@@ -1,0 +1,507 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Heather Elizabeth Collins | Freelance Web Developer & Digital Services</title>
+<meta name="description" content="Independent freelance web developer providing website creation, service pages, and digital presence solutions for individuals and small businesses.">
+
+<style>
+  :root{
+    --bg:#f5f7fb;
+    --ink:#14181f;
+    --muted:#4b5563;
+    --panel:#ffffff;
+    --line:#e7ebf3;
+    --accent:#5b7cfa;
+    --accent2:#22c55e;
+    --accent3:#ff7a59;
+    --shadow: 0 18px 45px rgba(20,24,31,.10);
+    --radius: 20px;
+  }
+
+  *{ box-sizing:border-box; }
+  body{
+    margin:0;
+    font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    background:
+      radial-gradient(900px 520px at 12% -10%, rgba(91,124,250,.18), transparent 60%),
+      radial-gradient(900px 520px at 90% 0%, rgba(34,197,94,.14), transparent 60%),
+      radial-gradient(900px 520px at 40% 110%, rgba(255,122,89,.14), transparent 60%),
+      var(--bg);
+    color:var(--ink);
+    line-height:1.85;
+  }
+
+  a{ color:inherit; text-decoration:none; }
+  .wrap{ max-width:1200px; margin:0 auto; padding:0 22px; }
+
+  /* Header */
+  .hero{
+    padding:70px 0 40px;
+  }
+  .hero-top{
+    display:flex;
+    align-items:flex-end;
+    justify-content:space-between;
+    gap:18px;
+    flex-wrap:wrap;
+    margin-bottom:18px;
+  }
+  .brand{
+    display:flex; flex-direction:column; gap:6px;
+  }
+  .brand .label{
+    font-size:13px;
+    letter-spacing:.35px;
+    text-transform:uppercase;
+    color:var(--muted);
+  }
+  .brand h1{
+    margin:0;
+    font-size:54px;
+    letter-spacing:-.8px;
+    line-height:1.08;
+  }
+  .nav{
+    display:flex; gap:12px; flex-wrap:wrap;
+    font-size:14px;
+    color:var(--muted);
+  }
+  .nav a{
+    padding:9px 12px;
+    border-radius:999px;
+    border:1px solid transparent;
+    background: rgba(255,255,255,.35);
+  }
+  .nav a:hover{
+    border-color: var(--line);
+    background: rgba(255,255,255,.8);
+    color: var(--ink);
+  }
+
+  .hero-grid{
+    display:grid;
+    grid-template-columns: 1.05fr .95fr;
+    gap:18px;
+    align-items:stretch;
+  }
+
+  .panel{
+    background: var(--panel);
+    border:1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding:28px;
+  }
+
+  .headline{
+    margin:0 0 10px;
+    font-size:22px;
+    letter-spacing:-.2px;
+  }
+  .sub{
+    margin:0;
+    color:var(--muted);
+    font-size:15px;
+    line-height:1.85;
+  }
+
+  .chips{
+    display:flex; gap:10px; flex-wrap:wrap;
+    margin-top:16px;
+    font-size:13px;
+  }
+  .chip{
+    padding:8px 10px;
+    border-radius:999px;
+    border:1px solid var(--line);
+    background: rgba(91,124,250,.06);
+  }
+  .chip.green{ background: rgba(34,197,94,.08); }
+  .chip.orange{ background: rgba(255,122,89,.10); }
+
+  .hero-image{
+    padding:0;
+    overflow:hidden;
+  }
+  .hero-image .img{
+    height:250px;
+    background:
+      linear-gradient(rgba(0,0,0,.18), rgba(0,0,0,.18)),
+      url("https://images.unsplash.com/photo-1521737604893-d14cc237f11d") center/cover no-repeat;
+  }
+  .hero-image .body{
+    padding:22px 24px 24px;
+  }
+
+  section{ padding:56px 0; }
+  .title{
+    display:flex; align-items:flex-end; justify-content:space-between;
+    gap:16px; flex-wrap:wrap;
+    margin-bottom:16px;
+  }
+  .title h2{
+    margin:0;
+    font-size:30px;
+    letter-spacing:-.2px;
+  }
+  .title p{
+    margin:0;
+    color:var(--muted);
+    font-size:14px;
+    max-width:70ch;
+  }
+
+  .grid{
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap:16px;
+  }
+
+  .card{
+    background: var(--panel);
+    border:1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: 0 14px 35px rgba(20,24,31,.08);
+    padding:22px;
+  }
+  .card h3{
+    margin:0 0 10px;
+    font-size:16px;
+    letter-spacing:.2px;
+  }
+  .card p{
+    margin:0;
+    color:var(--muted);
+    font-size:14px;
+    line-height:1.8;
+  }
+
+  .mini{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap:16px;
+    margin-top:16px;
+  }
+
+  .portfolio{
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap:14px;
+    margin-top:18px;
+  }
+  .shot{
+    overflow:hidden;
+    border-radius: 18px;
+    border:1px solid var(--line);
+    background: #fff;
+    box-shadow: 0 14px 30px rgba(20,24,31,.08);
+  }
+  .shot .ph{
+    height:170px;
+    background-size:cover;
+    background-position:center;
+  }
+  .shot .cap{
+    padding:12px 14px 14px;
+    font-size:13px;
+    color:var(--muted);
+  }
+
+  details{
+    background: var(--panel);
+    border:1px solid var(--line);
+    border-radius: var(--radius);
+    padding:14px 16px;
+    box-shadow: 0 12px 26px rgba(20,24,31,.07);
+  }
+  details summary{
+    cursor:pointer;
+    font-weight:700;
+  }
+  details p{
+    margin:12px 0 0;
+    color:var(--muted);
+    font-size:14px;
+    line-height:1.8;
+  }
+
+  footer{
+    padding:56px 0 70px;
+    border-top:1px solid var(--line);
+    background: rgba(255,255,255,.45);
+  }
+  .foot{
+    display:grid;
+    grid-template-columns: 1.05fr .95fr;
+    gap:16px;
+    align-items:start;
+  }
+  .contact{
+    background: var(--panel);
+    border:1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding:22px;
+    font-size:14px;
+    color:var(--muted);
+  }
+  .contact p{ margin:8px 0; }
+  .fine{
+    font-size:12px;
+    color:#6b7280;
+    line-height:1.7;
+  }
+
+  @media (max-width: 980px){
+    .hero-grid{ grid-template-columns: 1fr; }
+    .mini{ grid-template-columns: 1fr; }
+    .foot{ grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-top">
+      <div class="brand">
+        <div class="label">Independent Web Development • Digital Services</div>
+        <h1>Heather Elizabeth Collins</h1>
+      </div>
+      <nav class="nav">
+        <a href="#services">Services</a>
+        <a href="#deliverables">Deliverables</a>
+        <a href="#portfolio">Examples</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+
+    <div class="hero-grid">
+      <div class="panel">
+        <p class="headline">Clean websites that explain your work clearly and feel trustworthy.</p>
+        <p class="sub">
+          I provide independent, project-based web development and digital page services.
+          My focus is helping individuals and small businesses present their services online in a clear,
+          structured way—so visitors can understand what you do, what’s included, and how to reach you.
+        </p>
+        <p class="sub" style="margin-top:12px;">
+          I keep projects practical: consistent layout, responsive design, readable content, and a calm,
+          professional presentation that works well on mobile and desktop.
+        </p>
+
+        <div class="chips">
+          <span class="chip">Digital delivery</span>
+          <span class="chip green">Project-based</span>
+          <span class="chip orange">Clear content structure</span>
+          <span class="chip">Responsive layout</span>
+        </div>
+      </div>
+
+      <div class="panel hero-image">
+        <div class="img"></div>
+        <div class="body">
+          <p class="headline" style="margin:0 0 8px;">A practical online presence</p>
+          <p class="sub" style="margin:0;">
+            The goal is simple: a site that looks professional, reads well, and stays easy to maintain.
+            No confusing sections—just clear information and a clean user experience.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="services">
+  <div class="wrap">
+    <div class="title">
+      <h2>Services</h2>
+      <p>Flexible digital services for clients who need a clear website, a service page, or updates to an existing page.</p>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h3>Custom Informational Websites</h3>
+        <p>
+          Multi-section or multi-page websites designed to present services, background information,
+          and contact details in an organized way. Ideal for independent professionals and small businesses.
+        </p>
+      </div>
+      <div class="card">
+        <h3>Landing Pages & Service Pages</h3>
+        <p>
+          Focused pages that explain an offer, outline what’s included, and guide visitors to a simple next step
+          (usually a contact or quote request).
+        </p>
+      </div>
+      <div class="card">
+        <h3>Responsive Layout & Content Organization</h3>
+        <p>
+          Mobile-first structure, readable typography, consistent spacing, and logical section flow so the website
+          feels calm, clear, and easy to navigate.
+        </p>
+      </div>
+      <div class="card">
+        <h3>Updates & Page Improvements</h3>
+        <p>
+          Text edits, layout refreshes, adding or removing sections, and light restructuring—useful when a site
+          needs to stay current without a full rebuild.
+        </p>
+      </div>
+    </div>
+
+    <div class="mini">
+      <div class="card">
+        <h3>Typical use cases</h3>
+        <p>
+          Clients commonly request a website to introduce services, share credentials, collect inquiries,
+          and provide clear information about what they offer. The emphasis is always “easy to understand”
+          rather than complicated features.
+        </p>
+      </div>
+      <div class="card">
+        <h3>How work is delivered</h3>
+        <p>
+          All deliverables are digital. Completed projects are provided as website files and/or a deployed page,
+          depending on the project scope agreed in advance.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="deliverables">
+  <div class="wrap">
+    <div class="title">
+      <h2>What you get</h2>
+      <p>A clear set of deliverables so expectations stay transparent and practical.</p>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h3>Structured sections</h3>
+        <p>
+          Clear headings and logical blocks (overview, services, process, FAQ, contact) so visitors
+          understand the offer quickly.
+        </p>
+      </div>
+      <div class="card">
+        <h3>Consistent design</h3>
+        <p>
+          A calm visual system—spacing, typography, and layout choices that look professional and remain readable.
+        </p>
+      </div>
+      <div class="card">
+        <h3>Responsive behavior</h3>
+        <p>
+          Pages designed to work well on phones, tablets, and desktop screens with minimal friction.
+        </p>
+      </div>
+      <div class="card">
+        <h3>Digital delivery</h3>
+        <p>
+          Final work delivered digitally. No physical goods are sold or shipped through this business.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="portfolio">
+  <div class="wrap">
+    <div class="title">
+      <h2>Style examples</h2>
+      <p>Visual references for the kind of clean, modern presentation commonly used for digital service websites.</p>
+    </div>
+
+    <div class="portfolio">
+      <div class="shot">
+        <div class="ph" style="background-image:url('https://images.unsplash.com/photo-1507238691740-187a5b1d37b8');"></div>
+        <div class="cap">Minimal service layout — clean typography and simple navigation.</div>
+      </div>
+      <div class="shot">
+        <div class="ph" style="background-image:url('https://images.unsplash.com/photo-1492724441997-5dc865305da7');"></div>
+        <div class="cap">Structured presentation — emphasis on clarity and organization.</div>
+      </div>
+      <div class="shot">
+        <div class="ph" style="background-image:url('https://images.unsplash.com/photo-1507209696998-3c532be9b2b5');"></div>
+        <div class="cap">Modern digital aesthetic — focused, professional, and readable.</div>
+      </div>
+      <div class="shot">
+        <div class="ph" style="background-image:url('https://images.unsplash.com/photo-1515879218367-8466d910aaa4');"></div>
+        <div class="cap">Clean “about + services” flow — designed to build trust quickly.</div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px;">
+      <h3>Note on examples</h3>
+      <p>
+        These images represent general style references for clean digital presentation.
+        Final websites are customized per client, based on the project scope and provided content.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="title">
+      <h2>FAQ</h2>
+      <p>Short answers to common questions about project-based digital website services.</p>
+    </div>
+
+    <div class="grid">
+      <details>
+        <summary>What do you sell?</summary>
+        <p>
+          Digital services only: website development, page creation, and updates. No physical products are sold or shipped.
+        </p>
+      </details>
+      <details>
+        <summary>How is work delivered?</summary>
+        <p>
+          Digitally. Completed projects are provided as website files and/or a deployed page depending on the agreed scope.
+        </p>
+      </details>
+      <details>
+        <summary>Do you work remotely?</summary>
+        <p>
+          Yes. Projects are completed remotely and managed with project-based deliverables and clear timelines.
+        </p>
+      </details>
+      <details>
+        <summary>Can you update an existing website?</summary>
+        <p>
+          Yes. I can help with text updates, layout adjustments, adding sections, and other improvements upon request.
+        </p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <h2 style="margin:0 0 10px; font-size:30px;">Contact</h2>
+        <p class="fine" style="margin:0 0 14px;">
+          This page represents independent freelance web development and digital services.
+          All work is delivered digitally on a project basis, and no physical goods are involved.
+        </p>
+        <p class="fine">If you need a clean, professional website that explains your services clearly, reach out below.</p>
+      </div>
+
+      <div class="contact">
+        <p><strong>Name:</strong> Heather Elizabeth Collins</p>
+        <p><strong>Email:</strong> heathcoll95@outlook.com</p>
+        <p><strong>Phone:</strong> 419-212-3484</p>
+        <p><strong>Address:</strong> 247 Bluejay Dr, Columbus, OH 43235</p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
